@@ -20,10 +20,14 @@ SEED = 42             # 固定随机种子，保证可复现
 
 # ========== 训练超参数 ==========
 BATCH_SIZE = 2        # 显存不足改成1，显存够改成4
-EPOCHS = 300          # 训练轮数
+EPOCHS = 200          # 训练轮数
 LEARNING_RATE = 1e-4  # 学习率
 WEIGHT_DECAY = 1e-4   # 权重衰减，防止过拟合
 
 # ========== UNet++核心配置 ==========
 DEEP_SUPERVISION = True  # 开启深度监督，UNet++核心优势
 LOSS_WEIGHTS = [0.1, 0.3, 0.3, 0.3]  # 类别权重：背景权重低，器官权重高
+
+# ========== 注意力机制配置 ==========
+USE_SE = True  # SE 通道注意力（Squeeze-and-Excitation），嵌入每个VGGBlock
+USE_AG = True  # 空间注意力门（Attention Gate），作用于跳跃连接
